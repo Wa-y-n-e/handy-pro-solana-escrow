@@ -46,3 +46,9 @@ The script checks whether the Program ID is an executable account owned by Solan
 Only newly written public documentation and the stand-alone public RPC checker belong here. The private application and deployed program source are intentionally excluded. Do not add private code, `.env` files, user data, wallet keypairs, deployment credentials, or database exports.
 
 See [SECURITY.md](SECURITY.md) before proposing changes.
+
+## 2026-11-28 hackathon addition: Devnet receipt verifier
+
+The new [`receipt/` browser tool](receipt/README.md) checks a public transaction signature for finalized success and an actual invocation of the Handy Pro Devnet program. It is independently written for this hackathon and does not import the private application or escrow source. It does not infer escrow state, release/refund purpose, amount, customer identity, or production payment readiness.
+
+This companion addition is not integrated into the live Handy Pro beta. The original product remains private; confirm with organizers that this publication scope qualifies before submitting it as an open-source hackathon project.

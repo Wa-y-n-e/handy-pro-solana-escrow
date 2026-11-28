@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Handy Pro — Devnet receipt verifier</title>
+    <style>
+      :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #0b1423; color: #eaf1fb; }
+      body { margin: 0; padding: clamp(24px, 5vw, 64px); }
+      main { max-width: 760px; margin: auto; }
+      .eyebrow { color: #91e5cc; text-transform: uppercase; letter-spacing: .15em; font-size: .75rem; font-weight: 700; }
+      h1 { font-size: clamp(2.2rem, 6vw, 4.2rem); line-height: 1.05; margin: 12px 0 18px; }
+      p { line-height: 1.6; color: #c4d0e1; }
+      .panel { background: #14233a; border: 1px solid #344760; border-radius: 18px; padding: 24px; margin-top: 28px; }
+      label { display: block; margin-bottom: 10px; font-weight: 700; }
+      input { box-sizing: border-box; width: 100%; border: 1px solid #6e829c; border-radius: 9px; padding: 14px; background: #091727; color: white; font: inherit; }
+      button { margin-top: 14px; padding: 13px 20px; border: 0; border-radius: 9px; background: #91e5cc; color: #092a24; font: inherit; font-weight: 700; cursor: pointer; }
+      button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid #f8d479; outline-offset: 3px; }
+      code { overflow-wrap: anywhere; color: #dbedff; }
+      a { color: #91e5cc; }
+      #result[data-verdict="verified"] { border-color: #91e5cc; }
+      #result[data-verdict="failed"], #result[data-verdict="error"] { border-color: #ff9d9d; }
+      small { color: #a8b9d0; line-height: 1.5; display: block; margin-top: 24px; }
+    </style>
+    <script type="module" src="./app.mjs"></script>
+  </head>
+  <body>
+    <main>
+      <div class="eyebrow">Handy Pro · Hackathon companion · Solana Devnet</div>
+      <h1>Verify a test transaction</h1>
+      <p>Check whether a finalized, successful Devnet transaction actually invoked the Handy Pro program. This is an independent read-only tool, separate from the private marketplace and escrow implementation.</p>
+      <div class="panel">
+        <p>Program: <code id="program-id"></code></p>
+        <p>Public RPC: <code id="rpc-url"></code></p>
+        <form id="receipt-form">
+          <label for="signature">Devnet transaction signature</label>
+          <input id="signature" name="signature" autocomplete="off" spellcheck="false" required aria-describedby="signature-help" />
+          <p id="signature-help">Only public Solana transaction signatures are accepted. No wallet connection or private key is needed.</p>
+          <button type="submit">Check receipt</button>
+        </form>
+      </div>
+      <section class="panel" id="result" aria-live="polite"><h2>Ready to check</h2></section>
+      <small>Scope: transaction finality, success, and program invocation only. This does not identify a deposit, release, refund, amount, customer, or source-code match. Public Devnet RPC history can be incomplete or rate limited. No Mainnet or real-money payments are claimed.</small>
+    </main>
+  </body>
+</html>
